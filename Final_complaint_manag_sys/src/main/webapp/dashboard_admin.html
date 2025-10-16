@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="css1/dashboard_admin1.css">
+</head>
+<body>
+  <header class="ad-header">
+    <h1>Welcome, Admin</h1>
+    <button class="ad-logout-btn" onclick="location.href='login.html'">Logout</button>
+  </header>
+
+  <main class="ad-main">
+    <section class="ad-card">
+      <h2>Newly Registered Complaints</h2>
+      <table class="ad-table">
+        <thead>
+          <tr>
+            <th>Ticket ID</th><th>Subject</th><th>User</th>
+            <th>Assign To</th><th>Assign Time</th><th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="complaint-table-body">
+          <tr><td colspan="6">Loading complaints...</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="ad-card">
+      <h2>Available Helpdesk </h2>
+      <table class="ad-table">
+        <thead>
+          <tr><th>helpdesk ID</th><th>Name</th><th>Qualification</th><th>Experience</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Piyush</td><td>B.Tech CSE</td><td>3</td></tr>
+          <tr><td>2</td><td>Alok</td><td>MCA</td><td>5</td></tr>
+          <tr><td>3</td><td>Ravi</td><td>MCA</td><td>5</td></tr>
+          <tr><td>4</td><td>Shivam</td><td>B.Sc IT</td><td>2</td></tr>
+          <tr><td>5</td><td>Pratyush</td><td>B.Tech CSE</td><td>3</td></tr>
+          <tr><td>6</td><td>Yash</td><td>B.Sc IT</td><td>2</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="ad-footer">
+    <p>Admin Support: admin@cms.com</p>
+  </footer>
+
+<script>
+    window.onload = function () {
+        fetch('http://localhost:8080/Final_complaint_manag_sys/loadComplaints')
+            .then(response => response.json())
+            .then(data => {
+                const tableBody = document.getElementById('complaint-table-body');
+                tableBody.innerHTML = ''; // clear existing rows
+
+                if (data.length === 0) {
+                    tableBody.innerHTML = '<tr><td colspan="5">No complaints found</td></tr>';
+                    return;
+                }
+
+                data.forEach(complaint => {
+                    const row = document.createElement('tr');
+
+                    row.innerHTML = `
+                        <td>${complaint.id}</td>
+                        <td>${complaint.title}</td>
+                        <td>${complaint.user}</td>
+                        <td>
+                            <select class="form-select assign-user" data-id="${complaint.id}">
+                           		 <option value="">Assign Helpdeskr</option>
+                            	  <option value="13">Piyush</option>
+                            	  <option value="17">Alok</option>
+                            	  <option value="14">Ravi</option>
+                            	  <option value="15">Shivam</option>
+                            	  <option value="18">Yash</option>
+                            	  <option value="16">Pratyush</option>
+                       
+
+                            </select>
+                            <br>
+                            <button class="btn btn-success forward-btn" data-id="${complaint.id}">Forward</button>
+                            <button class="btn btn-danger cancel-btn" data-id="${complaint.id}">Cancel</button>
+                        </td>
+                    `;
+
+                    tableBody.appendChild(row);
+                });
+
+                // Add event listeners for Forward/Cancel buttons
+                document.querySelectorAll('.forward-btn').forEach(button => {
+                    button.addEventListener('click', function () {
+                        const complaintId = this.getAttribute('data-id');
+                        forwardComplaint(complaintId);
+                    });
+                });
+
+                document.querySelectorAll('.cancel-btn').forEach(button => {
+                    button.addEventListener('click', function () {
+                        const complaintId = this.getAttribute('data-id');
+                        cancelComplaint(complaintId);
+                    });
+                });
+            })
+            .catch(error => {
+                console.error('Error loading complaints:', error);
+                alert("Error loading complaints");
+            });
+    };
+
+    function forwardComplaint(id) {
+        const resolverDropdown = document.querySelector(`.assign-user[data-id='${id}']`);
+        const selectedResolver = resolverDropdown.value;
+
+        if (!selectedResolver) {
+            alert("Please select a resolver before forwarding.");
+            return;
+        }
+
+        const assignTime = new Date().toISOString(); // Format: 2025-07-22T10:23:45.000Z
+
+        fetch('http://localhost:8080/Final_complaint_manag_sys/AssignComplaintServlet', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded'
+            },
+            body: `id=${id}&resolver=${selectedResolver}&assignTime=${assignTime}`
+        })
+        .then(response => {
+            if (response.ok) {
+                alert("Complaint forwarded to " + selectedResolver);
+                const forwardBtn = document.querySelector(`.forward-btn[data-id='${id}']`);
+                forwardBtn.textContent = "Forwarded";
+                forwardBtn.disabled = true;
+            } else {
+                alert("Failed to forward complaint.");
+            }
+        })
+        .catch(error => {
+            console.error('Error forwarding complaint:', error);
+            alert("Error forwarding complaint");
+        });
+    }
+
+    function cancelComplaint(id) {
+        alert("Cancel clicked for complaint ID: " + id);
+        // Add your servlet call for cancel here
+    }
+</script>
+
+
+
+</body>
+</html>

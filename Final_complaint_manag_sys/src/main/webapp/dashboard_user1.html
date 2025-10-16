@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Complainant Dashboard</title>
+  <link rel="stylesheet" href="css1/dashboard_user1.css" />
+</head>
+<body>
+  <header class="ud-header">
+    <h1>Welcome, Complainant</h1>
+    <button class="ud-logout-btn" onclick="window.location.href='login.html'">Logout</button>
+  </header>
+
+  <main class="ud-main">
+    <section class="ud-card">
+      <h2>Submit a Complaint</h2>
+      <form action="SubmitComplaint" method="post">
+        <label>Title:</label>
+        <input type="text" name="subject" placeholder="Enter complaint title" required />
+
+        <label>Category:</label>
+        <select name="category" required>
+          <option value="">-- Select Category --</option>
+          <option value="Audio Not Working">Audio Not Working</option>
+<option value="One Side Not Working">One Side Not Working</option>
+<option value="Bluetooth Connectivity Issue">Bluetooth Connectivity Issue</option>
+<option value="Charging Issue">Charging Issue</option>
+<option value="Mic Not Working">Mic Not Working</option>
+<option value="Pairing Problem">Pairing Problem</option>
+<option value="Low Battery Backup">Low Battery Backup</option>
+<option value="Case Not Charging">Case Not Charging</option>
+<option value="Button/Touch Not Responding">Button/Touch Not Responding</option>
+<option value="Other Issue">Other Issue</option>
+
+        </select>
+
+        <label>Priority:</label>
+        <select name="priority" required>
+          <option value="Low">Low</option>
+          <option value="Medium">Medium</option>
+          <option value="High">High</option>
+        </select>
+
+        <label>Description:</label>
+        <textarea name="description" placeholder="Describe your issue..." rows="5" required></textarea>
+
+        <label>Phone:</label>
+        <input type="text" name="phone" placeholder="Enter phone number" required />
+
+        <label>Email:</label>
+        <input type="email" name="email" placeholder="Enter email address" required />
+
+        <button type="submit">Submit Complaint</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="ud-footer">
+    <p>Contact Support: 6204365431</p>
+  </footer>
+</body>
+</html>

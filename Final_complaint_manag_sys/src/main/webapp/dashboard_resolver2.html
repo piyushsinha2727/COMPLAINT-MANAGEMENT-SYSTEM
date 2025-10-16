@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Resolver Dashboard</title>
+  <link rel="stylesheet" href="css1/dashboard_resolver.css">
+</head>
+<body onload="showGreeting()">
+
+  <header class="res-header">
+    <h1 id="greeting">Welcome, Resolver!</h1>
+    <button class="res-logout-btn" onclick="location.href='login.html'">Logout</button>
+  </header>
+
+  <main class="res-main">
+    <section class="res-card">
+      <h2>Assigned Complaint Details</h2>
+
+      <div class="res-info" id="complaintDetails">
+        <p><strong>Subject:</strong> <span id="comp-subject">Internet Not Working</span></p>
+        <p><strong>Description:</strong> <span id="comp-desc">User reported that the internet is down since morning.</span></p>
+        <p><strong>User Phone:</strong> <span id="user-phone">9876543210</span></p>
+        <p><strong>User Email:</strong> <span id="user-email">user@example.com</span></p>
+        <p><strong>Assigned On:</strong> <span id="assigned-date">2025-06-28 10:30 AM</span></p>
+        <p><strong>Deadline (Close By):</strong> <span id="deadline">2025-06-28 06:00 PM</span></p>
+      </div>
+
+      <div class="res-action">
+        <form action="resolveComplaint" method="post">
+          <!-- ✅ complaint_id is the correct name for servlet to recognize -->
+          <input type="hidden" name="complaint_id" value="123" id="hiddenComplaintId" />
+          <button type="submit" class="res-btn resolve">Mark as Resolved</button>
+        </form>
+        <button class="res-btn contact" onclick="showContactPreview()">Contact User</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ✅ Contact Preview Modal -->
+  <div class="modal" id="contactPreviewModal">
+    <div class="modal-overlay" onclick="closeContactPreview()"></div>
+    <div class="modal-content">
+      <h3>Contact User Preview</h3>
+      <p><strong>Name:</strong> Ravi Kumar</p>
+      <p><strong>Phone:</strong> <span id="modalPhone">9876543210</span></p>
+      <p><strong>Email:</strong> <span id="modalEmail">user@example.com</span></p>
+
+      <div class="modal-actions">
+        <button onclick="closeContactPreview()">Close</button>
+        <a href="mailto:user@example.com"><button type="button">Send Email</button></a>
+        <a href="tel:9876543210"><button type="button">Call</button></a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="res-footer">
+    <p>Resolver Support: helpdesk@Piyushcms.com</p>
+  </footer>
+
+  <script>
+    function showGreeting() {
+      const hour = new Date().getHours();
+      const greeting = document.getElementById("greeting");
+      if (hour < 12) greeting.textContent = "Good Morning, Resolver!";
+      else if (hour < 18) greeting.textContent = "Good Afternoon, Resolver!";
+      else greeting.textContent = "Good Evening, Resolver!";
+    }
+
+    function showContactPreview() {
+      document.getElementById("contactPreviewModal").style.display = "block";
+    }
+
+    function closeContactPreview() {
+      document.getElementById("contactPreviewModal").style.display = "none";
+    }
+
+    // Optional: Dynamically set complaint ID if needed
+    // document.getElementById("hiddenComplaintId").value = '456'; 
+  </script>
+</body>
+</html>

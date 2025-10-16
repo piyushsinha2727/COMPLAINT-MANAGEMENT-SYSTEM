@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Complaint Management System</title>
+ <link rel="stylesheet" type="text/css" href="css1/style1.css">
+</head>
+<body>
+  <header>
+    <h1 class="main-heading">COMPLAINT MANAGEMENT SYSTEM</h1>
+    <hr class="divider">
+  </header>
+
+  <main>
+    <div class="container" id="login_section">
+      <h3 class="sub-heading">User Login</h3>
+
+      <!-- ✅ Corrected form action -->
+<form action="login" method="post">
+  <input type="text" name="username" placeholder="Username" required />
+  <input type="password" name="password" placeholder="Password" required />
+  <select name="role" required>
+  <option value="complainant">Complainant</option>
+  <option value="admin">Admin</option>
+  <option value="resolver">Helpdesk</option>
+</select>
+ 
+  <button type="submit">Login</button>
+</form>
+
+      <!-- ✅ Improved and separated links -->
+      <div style="margin-top: 15px;">
+        <a href="Register.html">New Register</a> |
+       
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>Contact at 6204365431</p>
+  </footer>
+
+  <!-- ✅ Corrected JS path (case sensitive) -->
+
+
+</body>
+</html>
